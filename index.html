@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator - Professional Edition</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #4834d4;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 80%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #686de0;
+        }
+
+        button {
+            background-color: #686de0;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #4834d4;
+        }
+
+        #output {
+            margin-top: 25px;
+            font-size: 1.1rem;
+            color: #333;
+            text-align: left;
+        }
+
+        .highlight {
+            font-weight: 800;
+            color: #764ba2;
+            font-size: 1.4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Tip Calculator</h1>
+
+        <input type="number" id="billInput" placeholder="Enter bill amount ($)"
+            onkeydown="if(event.key==='Enter') calculateTip()">
+
+        <button onclick="calculateTip()">Calculate</button>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function calculateTip() {
+            let inputElement = document.getElementById('billInput');
+            let bill = Number(inputElement.value);
+            let display = document.getElementById('output');
+            let tipRate = 0;
+
+            if (inputElement.value === "" || bill <= 0) {
+                display.innerHTML = "⚠️ Please enter a valid bill.";
+                return;
+            }
+
+            // Strictly following the "More Than" rules
+            if (bill > 500) {
+                tipRate = 0.03;
+            } else if (bill > 300) {
+                tipRate = 0.05;
+            } else if (bill > 100) {
+                tipRate = 0.10;
+            } else {
+                tipRate = 0;
+            }
+
+            let tipAmount = bill * tipRate;
+            let total = bill + tipAmount;
+
+            display.innerHTML = `
+                Bill: $${bill.toFixed(2)}<br>
+                Tip: $${tipAmount.toFixed(2)} (${(tipRate * 100)}%)<br>
+                <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
+                <span class="highlight">Total: $${total.toFixed(2)}</span>
+            `;
+        }
+    </script>
+</body>
+</html>
